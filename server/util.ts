@@ -907,6 +907,7 @@ export async function commandExists(command: string): Promise<boolean> {
         await require("command-exists")(command);
         return true;
     } catch (e) {
+        log.debug("util", `Command "${command}" does not exist or could not be checked:`, e);
         return false;
     }
 }
