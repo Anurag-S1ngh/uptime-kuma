@@ -1,5 +1,6 @@
 const Prometheus = require('prom-client');
 const utils = require('./utils');
+const { log } = require('../../../src/util');
 
 class ExpressMiddleware {
     constructor(setupOptions) {
@@ -21,6 +22,7 @@ class ExpressMiddleware {
         if (this.setupOptions && this.setupOptions.server) {
             this.setupOptions.server.getConnections((error, count) => {
                 if (error) {
+                    log.warn('prometheus', 'Failed to get the number of open connections', error);
                 } else {
                     this.setupOptions.numberOfConnectionsGauge.set(count);
                 }
