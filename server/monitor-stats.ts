@@ -209,7 +209,7 @@ export class MonitorStats {
         monitorIDs: Array<number | string>,
         now: dayjs.Dayjs = dayjs.utc()
     ): Promise<Record<number, MonitorStatsResult>> {
-        if (MonitorStats.refreshPromise) {
+        if (MonitorStats.refreshPromise !== null) {
             return MonitorStats.refreshPromise;
         }
         const ids = monitorIdsSchema.parse(monitorIDs);
