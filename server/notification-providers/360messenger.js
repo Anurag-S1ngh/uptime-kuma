@@ -1,5 +1,6 @@
 const NotificationProvider = require("./notification-provider");
 const axios = require("axios");
+const { log } = require("../../src/util");
 
 class Whatsapp360messenger extends NotificationProvider {
     name = "Whatsapp360messenger";
@@ -152,7 +153,8 @@ class Whatsapp360messenger extends NotificationProvider {
 
             return result;
         } catch (error) {
-            // If template parsing fails, return original message
+            // If template parsing fails, log it and return original message
+            log.warn("notification", `360messenger: template parsing failed, using original message: ${error.message}`);
             return msg;
         }
     }
