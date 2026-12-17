@@ -1,4 +1,5 @@
 const NotificationProvider = require("./notification-provider");
+const { log } = require("../../src/util");
 const { finalizeEvent, Relay, nip19, nip59 } = require("nostr-tools");
 
 // polyfill WebSocket for nostr-tools
@@ -50,6 +51,8 @@ class Nostr extends NotificationProvider {
                     await relay.auth(async (evt) => {
                         return finalizeEvent(evt, senderPrivateKey);
                     });
+                } else {
+                    log.warn("nostr", `Initial publish to ${relayUrl} failed, retrying with remaining events: ${error.message}`);
                 }
             }
 
