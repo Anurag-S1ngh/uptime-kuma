@@ -232,7 +232,7 @@ export class UptimeKumaServer {
                     res.sendStatus(401);
                 }
             } catch (e) {
-                log.warn("screenshots", `Failed to authorize screenshot request: ${e instanceof Error ? e.message : e}`);
+                log.warn("screenshots", `Failed to authorize screenshot request: ${String(e)}`);
                 res.sendStatus(401);
             }
         });
