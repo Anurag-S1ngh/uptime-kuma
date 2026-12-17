@@ -805,7 +805,7 @@ export function axiosAbortSignal(timeoutMs: number): AbortSignal | null {
             return abortController.signal;
         } catch (e) {
             // v15-: AbortController is not supported
-            log.warn("util", `Unable to create an abort signal, requests will have no timeout: ${e instanceof Error ? e.message : e}`);
+            log.warn("util", "Unable to create an abort signal, requests will have no timeout:", e);
             return null;
         }
     }
