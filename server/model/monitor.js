@@ -1457,7 +1457,10 @@ class Monitor extends BeanModel {
             if (domain?.expiry) {
                 io.to(socketRoom).emit("domainInfo", monitorID, domain.daysRemaining, new Date(domain.expiry));
             }
-        } catch (e) {}
+        } catch (e) {
+            // Domain info is optional (many monitors don't support it), so keep going but leave a trace
+            log.debug("monitor", `Domain info not sent for monitor ${monitorID}: ${e.message}`);
+        }
     }
 
     /**
