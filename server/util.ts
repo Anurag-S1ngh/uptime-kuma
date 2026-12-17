@@ -796,8 +796,9 @@ export function axiosAbortSignal(timeoutMs: number): AbortSignal | null {
             timeoutMs = 5000;
         }
         return AbortSignal.timeout(timeoutMs);
-    } catch (_) {
+    } catch (e) {
         // v16-: AbortSignal.timeout is not supported
+        log.debug("util", `AbortSignal.timeout() failed, falling back to AbortController: ${e}`);
         try {
             const abortController = new AbortController();
             setTimeout(() => abortController.abort(), timeoutMs);
