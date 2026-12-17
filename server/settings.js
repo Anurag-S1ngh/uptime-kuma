@@ -1,4 +1,5 @@
 const { R } = require("redbean-node");
+const { log } = require("../src/util");
 
 class Settings {
     /**
@@ -56,6 +57,8 @@ class Settings {
 
             return v;
         } catch (e) {
+            // Not valid JSON: the raw value is returned as-is (e.g. plain string settings)
+            log.debug("settings", `Setting "${key}" is not valid JSON, returning raw value: ${e.message}`);
             return value;
         }
     }
