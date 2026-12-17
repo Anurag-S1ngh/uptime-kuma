@@ -140,7 +140,9 @@ module.exports.generalSocketHandler = (socket, server) => {
                     return;
                 }
             }
-        } catch (e) {}
+        } catch (e) {
+            log.warn("getPushExample", `Unable to read push example for "${language}": ${e.message}`);
+        }
 
         callback({
             ok: false,
