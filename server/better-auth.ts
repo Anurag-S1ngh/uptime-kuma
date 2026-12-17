@@ -328,7 +328,8 @@ export async function getSessionFromHeaders(cookie?: string, apiKey?: string | s
             headers: sessionHeaders,
         });
     } catch (e) {
-        // Better Auth throws for an invalid API key
+        // Better Auth throws for an invalid API key, treat it as unauthenticated but keep the reason in the debug log
+        log.debug("auth", "API key session lookup failed, treating the request as unauthenticated:", e);
         return null;
     }
 }
