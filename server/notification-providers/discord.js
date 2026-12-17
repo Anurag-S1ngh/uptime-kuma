@@ -1,7 +1,7 @@
 const NotificationProvider = require("./notification-provider");
 const axios = require("axios");
 const dayjs = require("dayjs");
-const { DOWN, UP } = require("../../src/util");
+const { DOWN, UP, log } = require("../../src/util");
 
 class Discord extends NotificationProvider {
     name = "discord";
@@ -32,6 +32,7 @@ class Discord extends NotificationProvider {
                 webhookHasAvatar = !!webhookInfo.data.avatar;
             } catch (e) {
                 // If we can't verify, we assume he has an avatar to avoid forcing the default avatar
+                log.warn("discord", `Failed to check the webhook avatar, assuming it has one: ${e.message}`);
                 webhookHasAvatar = true;
             }
 
