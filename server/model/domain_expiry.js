@@ -97,6 +97,7 @@ async function getOfflineRdapDnsData() {
         }
     } catch (e) {
         // If not downloaded previously, use the hardcoded data
+        log.warn("rdap", `Unable to load stored RDAP DNS data, using hardcoded fallback: ${e.message}`);
         data = require("../../extra/rdap-dns.json");
     }
     return data;
