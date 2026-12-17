@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const axios = require("axios");
 const Splunk = require("../../../server/notification-providers/splunk");
 const { Settings } = require("../../../server/settings");
-const { DOWN } = require("../../../src/util");
+const { DOWN, UP } = require("../../../src/util");
 
 describe("Splunk notification provider error handling", () => {
     test("send() routes a rejected request through throwGeneralAxiosError", async () => {
@@ -24,6 +24,10 @@ describe("Splunk notification provider error handling", () => {
 
             await assert.rejects(
                 provider.send(notification, "msg", monitor, heartbeat),
+                /boom \(code=ECONNREFUSED\)/
+            );
+            await assert.rejects(
+                provider.send(notification, "msg", monitor, { status: UP, msg: "up" }),
                 /boom \(code=ECONNREFUSED\)/
             );
             await assert.rejects(
