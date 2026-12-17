@@ -593,7 +593,9 @@ export class UptimeKumaServer {
                 try {
                     socket.emit("refresh");
                     socket.disconnect();
-                } catch (e) {}
+                } catch (e) {
+                    log.warn("server", `Failed to disconnect socket ${socket.id} of user ${userID}: ${e}`);
+                }
             }
         }
     }
