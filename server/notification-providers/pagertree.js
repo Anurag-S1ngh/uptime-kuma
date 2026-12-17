@@ -14,11 +14,11 @@ class PagerTree extends NotificationProvider {
         try {
             if (heartbeatJSON == null) {
                 // general messages
-                return this.postNotification(notification, msg, monitorJSON, heartbeatJSON);
+                return await this.postNotification(notification, msg, monitorJSON, heartbeatJSON);
             }
 
             if (heartbeatJSON.status === UP && notification.pagertreeAutoResolve === "resolve") {
-                return this.postNotification(
+                return await this.postNotification(
                     notification,
                     null,
                     monitorJSON,
@@ -29,7 +29,7 @@ class PagerTree extends NotificationProvider {
 
             if (heartbeatJSON.status === DOWN) {
                 const title = `Uptime Kuma Monitor "${monitorJSON.name}" is DOWN`;
-                return this.postNotification(notification, title, monitorJSON, heartbeatJSON);
+                return await this.postNotification(notification, title, monitorJSON, heartbeatJSON);
             }
         } catch (error) {
             this.throwGeneralAxiosError(error);
