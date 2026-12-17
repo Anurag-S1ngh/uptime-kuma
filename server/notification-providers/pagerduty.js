@@ -18,17 +18,17 @@ class PagerDuty extends NotificationProvider {
                     type: "ping",
                     url: "Uptime Kuma Test Button",
                 };
-                return this.postNotification(notification, title, msg, monitor);
+                return await this.postNotification(notification, title, msg, monitor);
             }
 
             if (heartbeatJSON.status === UP) {
                 const title = "Uptime Kuma Monitor ✅ Up";
-                return this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "resolve");
+                return await this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "resolve");
             }
 
             if (heartbeatJSON.status === DOWN) {
                 const title = "Uptime Kuma Monitor 🔴 Down";
-                return this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "trigger");
+                return await this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "trigger");
             }
         } catch (error) {
             this.throwGeneralAxiosError(error);
