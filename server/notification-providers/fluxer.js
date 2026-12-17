@@ -1,6 +1,6 @@
 const NotificationProvider = require("./notification-provider");
 const axios = require("axios");
-const { DOWN, UP } = require("../../src/util");
+const { DOWN, UP, log } = require("../../src/util");
 
 class Fluxer extends NotificationProvider {
     name = "fluxer";
@@ -23,6 +23,7 @@ class Fluxer extends NotificationProvider {
                 webhookHasAvatar = !!webhookInfo.data.avatar;
             } catch (e) {
                 // If we can't verify, we assume he has an avatar to avoid forcing the default avatar
+                log.warn("notification", `Fluxer: failed to check webhook avatar, assuming it has one: ${e.message}`);
                 webhookHasAvatar = true;
             }
 
