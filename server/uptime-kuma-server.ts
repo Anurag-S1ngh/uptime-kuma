@@ -567,7 +567,7 @@ export class UptimeKumaServer {
                 log.info("services", "Stopping nscd");
                 await execAsync("sudo service nscd stop");
             } catch (e) {
-                log.warn("services", "Failed to stop nscd: " + (e instanceof Error ? e.message : e));
+                log.warn("services", "Failed to stop nscd: " + e.message);
             }
         }
     }
