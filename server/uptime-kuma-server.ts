@@ -552,7 +552,7 @@ export class UptimeKumaServer {
                 log.info("services", "Starting nscd");
                 await execAsync("sudo service nscd start");
             } catch (e) {
-                log.warn("services", "Failed to start nscd: " + (e instanceof Error ? e.message : e));
+                log.warn("services", "Failed to start nscd: " + e.message);
             }
         }
     }
