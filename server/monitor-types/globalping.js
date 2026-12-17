@@ -475,7 +475,9 @@ class GlobalpingMonitorType extends MonitorType {
                         [monitor.id]
                     );
                 }
-            } catch (e) {}
+            } catch (e) {
+                log.warn("monitor", `Failed to compare previous TLS info for monitor ${monitor.id}: ${e.message}`);
+            }
         }
 
         const validTo = new Date(tlsInfo.expiresAt);
