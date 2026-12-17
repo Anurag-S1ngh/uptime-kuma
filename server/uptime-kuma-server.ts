@@ -478,7 +478,7 @@ export class UptimeKumaServer {
             }
         } catch (e) {
             // Guess failed, fall back to UTC
-            log.debug("timezone", "Guessed an invalid timezone. Use UTC as fallback");
+            log.warn("timezone", "Guessed an invalid timezone (" + e.message + "). Use UTC as fallback");
             return "UTC";
         }
     }
