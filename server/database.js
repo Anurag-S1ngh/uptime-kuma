@@ -206,6 +206,7 @@ class Database {
             // Reference: https://stackoverflow.com/questions/6245570/how-do-i-get-the-current-branch-name-in-git
             return execSync("git rev-parse --abbrev-ref HEAD").toString().trim();
         } catch (e) {
+            log.warn("db", `Unable to determine the current git branch: ${e.message}`);
             return "";
         }
     }
