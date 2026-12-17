@@ -1,5 +1,6 @@
 const { execFile } = require("child_process");
 const process = require("process");
+const { log } = require("../../src/util");
 
 const PM2_EXEC_OPTIONS = {
     timeout: 5000,
@@ -62,6 +63,7 @@ function getPM2ProcessList() {
                             .filter(Boolean)
                     );
                 } catch (parseError) {
+                    log.error("pm2", `Unable to parse PM2 process list output: ${parseError.message}`);
                     reject(new Error(truncateOutput(stderr) || "Unable to parse PM2 process list output."));
                 }
             }
