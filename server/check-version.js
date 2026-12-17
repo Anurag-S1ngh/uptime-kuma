@@ -40,8 +40,8 @@ exports.startInterval = () => {
             if (res.data.slow) {
                 exports.latestVersion = res.data.slow;
             }
-        } catch (_) {
-            log.info("update-checker", "Failed to check for new versions");
+        } catch (e) {
+            log.warn("update-checker", "Failed to check for new versions: " + e.message);
         }
     };
 
