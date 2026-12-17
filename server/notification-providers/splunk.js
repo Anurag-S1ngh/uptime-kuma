@@ -18,17 +18,17 @@ class Splunk extends NotificationProvider {
                     type: "ping",
                     url: "Uptime Kuma Test Button",
                 };
-                return this.postNotification(notification, title, msg, monitor, "trigger");
+                return await this.postNotification(notification, title, msg, monitor, "trigger");
             }
 
             if (heartbeatJSON.status === UP) {
                 const title = "Uptime Kuma Monitor ✅ Up";
-                return this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "recovery");
+                return await this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "recovery");
             }
 
             if (heartbeatJSON.status === DOWN) {
                 const title = "Uptime Kuma Monitor 🔴 Down";
-                return this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "trigger");
+                return await this.postNotification(notification, title, heartbeatJSON.msg, monitorJSON, "trigger");
             }
         } catch (error) {
             this.throwGeneralAxiosError(error);
