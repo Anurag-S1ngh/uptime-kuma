@@ -19,6 +19,7 @@ const {
     MAINTENANCE,
     DOWN,
     INCIDENT_PAGE_SIZE,
+    log,
 } = require("../../src/util");
 
 class StatusPage extends BeanModel {
@@ -587,6 +588,7 @@ class StatusPage extends BeanModel {
 
             return publicMaintenanceList;
         } catch (error) {
+            log.warn("status-page", `Failed to get maintenance list for status page ${statusPageId}: ${error.message}`);
             return [];
         }
     }
