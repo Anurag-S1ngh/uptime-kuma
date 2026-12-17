@@ -1356,7 +1356,10 @@ class Monitor extends BeanModel {
                 } else {
                     log.debug("monitor", "Not valid object");
                 }
-            } catch (e) {}
+            } catch (e) {
+                // Best effort: a failed sent_history reset must not stop the TLS info from being stored
+                log.warn("monitor", `Failed to reset certificate sent_history for monitor ${this.id}: ${e.message}`);
+            }
         }
 
         tlsInfoBean.info_json = JSON.stringify(checkCertificateResult);
