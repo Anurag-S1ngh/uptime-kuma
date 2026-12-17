@@ -1315,6 +1315,7 @@ app.use(function (req, res, next) {
                 checkLogin(socket);
                 callback(await Notification.checkApprise());
             } catch (e) {
+                log.warn("server", "Failed to check Apprise: " + e.message);
                 callback(false);
             }
         });
