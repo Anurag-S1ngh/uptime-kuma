@@ -98,14 +98,8 @@ function _probe(addr, config) {
  * @param {PingConfig} config - Configuration for command ping
  * @return {Promise}
  */
-function probe(addr, config) {
-    try {
-        var probePromise = _probe(addr, config);
-        return probePromise;
-    } catch (error) {
-        var errorPromise = Promise.reject(error);
-        return errorPromise;
-    }
+async function probe(addr, config) {
+    return await _probe(addr, config);
 }
 
 exports.probe = probe;
