@@ -204,7 +204,7 @@ export class UptimeKumaServer {
                         } catch (e) {
                             // Invalid origin url, probably not from browser
                             callback(null, false);
-                            log.error("auth", `Invalid origin url (${origin}), IP: ${clientIP}`);
+                            log.error("auth", `Invalid origin url (${origin}), IP: ${clientIP}, error: ${e.message}`);
                         }
                     }
                 }
